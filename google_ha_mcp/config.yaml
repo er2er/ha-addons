@@ -1,0 +1,35 @@
+name: Google HA MCP
+version: "0.8.2"
+slug: google_ha_mcp
+description: Stateless MCP server giving Claude access to Gmail, Google Tasks and Calendar (OAuth via Google, no tokens stored)
+url: https://github.com/er2er/google-ha-mcp
+image: ghcr.io/er2er/google-ha-mcp-addon
+arch:
+  - aarch64
+  - amd64
+startup: application
+boot: auto
+init: false
+homeassistant_api: true
+watchdog: http://[HOST]:[PORT:8099]/healthz
+ports:
+  8099/tcp: null
+ports_description:
+  8099/tcp: MCP HTTP endpoint (not needed when using Cloudflared on the internal network)
+options:
+  public_urls: []
+  google_client_id: ""
+  allowed_emails: []
+  oauth_mode: proxy
+  log_level: info
+schema:
+  public_urls:
+    - url
+  google_client_id: str
+  allowed_emails:
+    - email
+  oauth_mode: list(proxy|direct)
+  log_level: list(info|debug)
+  snooze_list: str?
+  notify_secret: password?
+  notify_event: str?
