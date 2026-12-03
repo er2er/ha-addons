@@ -1,0 +1,59 @@
+name: Finanse
+version: "0.0.6"
+slug: finanse
+description: Finanse i najem – KSeF, JPK, koszty, rozrachunki
+url: https://github.com/er2er/finanse
+image: ghcr.io/er2er/finanse-addon
+arch:
+  - amd64
+init: false
+startup: application
+boot: auto
+ingress: true
+ingress_port: 8080
+panel_icon: mdi:finance
+panel_title: Finanse
+panel_admin: false
+homeassistant_api: true
+backup: hot
+backup_exclude:
+  - "*.db"
+  - "*.db-wal"
+  - "*.db-shm"
+  - "*.restore"
+map:
+  - addon_config:rw
+options:
+  imap_host: ""
+  imap_port: 993
+  imap_user: ""
+  imap_password: ""
+  ksef_env: prod
+  ksef_prod_read: true
+  ksef_prod_send: false
+  backup_ftp_host: ""
+  backup_ftp_port: 21
+  backup_ftp_user: ""
+  backup_ftp_password: ""
+  backup_password: ""
+  expiries: []
+schema:
+  imap_host: str
+  imap_port: port
+  imap_user: str
+  imap_password: password
+  smtp_host: str?
+  smtp_port: port?
+  ksef_env: list(prod|test)
+  ksef_prod_read: bool
+  ksef_prod_send: bool
+  backup_ftp_host: str?
+  backup_ftp_port: port?
+  backup_ftp_user: str?
+  backup_ftp_password: password?
+  backup_password: password?
+  expiries:
+    - name: str
+      expires: match(^\d{4}-\d{2}-\d{2}$)
+      renew: str?
+      owner: str?
