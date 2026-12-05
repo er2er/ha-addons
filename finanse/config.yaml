@@ -1,5 +1,5 @@
 name: Finanse
-version: "0.0.7"
+version: "0.0.8"
 slug: finanse
 description: Finanse i najem – KSeF, JPK, koszty, rozrachunki
 url: https://github.com/er2er/finanse
@@ -52,6 +52,8 @@ schema:
   backup_ftp_user: str?
   backup_ftp_password: password?
   backup_password: password?
+  master_key: password?
+  master_key_previous: password?
   expiries:
     - name: str
       expires: match(^\d{4}-\d{2}-\d{2}$)
