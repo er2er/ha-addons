@@ -1,5 +1,5 @@
 name: Finanse
-version: "0.0.34"
+version: "0.0.35"
 slug: finanse
 description: Finanse i najem – KSeF, JPK, koszty, rozrachunki
 url: https://github.com/er2er/finanse
@@ -34,10 +34,6 @@ options:
   backup_password: ""
   expiries: []
 schema:
-  imap_host: str?
-  imap_port: port?
-  imap_user: str?
-  imap_password: password?
   smtp_host: str?
   smtp_port: port?
   ksef_env: list(prod|test)
