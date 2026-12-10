@@ -1,7 +1,7 @@
 name: mini-nas
-version: "0.2.0"
+version: "0.3.0"
 slug: mini_nas
-description: Udział SMB dla kamery z rotacją nagrań (limit rozmiaru, wieku i wolnego miejsca)
+description: Udziały SMB dla kamer z rotacją nagrań (limit rozmiaru, wieku i wolnego miejsca)
 url: https://github.com/er2er/mini-nas
 image: ghcr.io/er2er/mini-nas-addon
 arch:
@@ -16,23 +16,29 @@ backup_exclude:
 ports:
   445/tcp: 445
 ports_description:
-  445/tcp: SMB (udział dla kamery)
+  445/tcp: SMB (udziały dla kamer)
 watchdog: tcp://[HOST]:[PORT:445]
 options:
-  share_name: kamera
-  username: kamera
-  password: ""
+  shares:
+    - name: kamera
+      username: kamera
+      password: ""
   max_size_gb: 20
   max_age_days: 14
   min_free_gb: 5
   rotate_every_min: 5
   legacy_smb1: false
 schema:
-  share_name: match(^[A-Za-z0-9_-]{1,32}$)
-  username: match(^[a-z][a-z0-9_-]{0,31}$)
-  password: password
+  shares:
+    - name: match(^[A-Za-z0-9_-]{1,32}$)
+      username: match(^[a-z][a-z0-9_-]{0,31}$)
+      password: password
+      max_size_gb: float(0,)?
+      max_age_days: int(0,)?
   max_size_gb: float(0,)
   max_age_days: int(0,)
   min_free_gb: float(0,)
   rotate_every_min: int(1,1440)
+  viewer_username: str?
+  viewer_password: password?
   legacy_smb1: bool
