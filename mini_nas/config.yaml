@@ -1,5 +1,5 @@
 name: mini-nas
-version: "0.1.0"
+version: "0.1.1"
 slug: mini_nas
 description: Udział SMB dla kamery z rotacją nagrań (limit rozmiaru, wieku i wolnego miejsca)
 url: https://github.com/er2er/mini-nas
