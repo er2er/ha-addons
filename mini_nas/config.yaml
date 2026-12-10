@@ -1,5 +1,5 @@
 name: mini-nas
-version: "0.4.0"
+version: "0.4.1"
 slug: mini_nas
 description: Udziały SMB dla kamer z rotacją nagrań (limit rozmiaru, wieku i wolnego miejsca)
 url: https://github.com/er2er/mini-nas
@@ -13,12 +13,7 @@ backup: hot
 backup_exclude:
   - recordings
   - "recordings/*"
-host_dbus: true
-ports:
-  445/tcp: 445
-ports_description:
-  445/tcp: SMB (udziały dla kamer)
-watchdog: tcp://[HOST]:[PORT:445]
+host_network: true
 options:
   shares:
     - name: kamera
