@@ -1,5 +1,5 @@
 name: Finanse
-version: "0.1.16"
+version: "0.1.17"
 slug: finanse
 description: Finanse i najem – KSeF, JPK, koszty, rozrachunki
 url: https://github.com/er2er/finanse
@@ -11,6 +11,10 @@ startup: application
 boot: auto
 ingress: true
 ingress_port: 8080
+ports:
+  8081/tcp: null
+ports_description:
+  8081/tcp: "Lokalne API dla agenta (token w Ustawieniach)"
 panel_icon: mdi:finance
 panel_title: Finanse
 panel_admin: false
