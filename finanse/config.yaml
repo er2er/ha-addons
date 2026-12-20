@@ -1,5 +1,5 @@
 name: Finanse
-version: "0.1.33"
+version: "0.1.34"
 slug: finanse
 description: Finanse i najem – KSeF, JPK, koszty, rozrachunki
 url: https://github.com/er2er/finanse
@@ -25,6 +25,10 @@ backup_exclude:
   - "*.db-wal"
   - "*.db-shm"
   - "*.restore"
+  - "blobs"
+  - "blobs/**"
+  - "pre-migrate"
+  - "pre-migrate/**"
 map:
   - addon_config:rw
 options:
